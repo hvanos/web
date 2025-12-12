@@ -34,11 +34,24 @@ export const bannerData: BannerData = {
 
 export const headerData: HeaderData = {
   headerLinks: [
-    { name: "About", href: "#" },
-    { name: "Features", href: "#" },
-    { name: "Customers", href: "#" },
-    { name: "Updates", href: "#" },
-    { name: "Help", href: "#" },
+    {
+      name: "About",
+      href: "#about",
+      children: [
+        { name: "Mission", href: "#mission" },
+        { name: "Team", href: "#team" },
+      ],
+    },
+    {
+      name: "Features",
+      href: "#features",
+      children: [
+        { name: "kUSD", href: "#kUSD" },
+        { name: "Streams", href: "#streams" },
+      ],
+    },
+    { name: "Updates", href: "#updates" },
+    { name: "Help", href: "#help" },
   ],
   cta: "Get for free",
 };
@@ -59,19 +72,74 @@ export const productShowcaseData: ProductShowcaseData = {
 };
 
 export const pricingData: PricingData = {
-  title: "Pricing",
+  title: "Use Krystal",
   description:
-    "Free forever. Upgrade for unlimited tasks, better security, and exclusive features.",
-  currency: "$",
-  billingPeriod: "/month",
+    "Move from collateral to real-time payments with liquid speed. Each step keeps your assets productive while you stay overcollateralized.",
+  steps: [
+    {
+      title: "Deposit & Choose Yield",
+      features: [
+        "Supply LSTs, LRTs or blue-chip collateral",
+        "Select the yield route that fits your risk", 
+        "Keep ownership while assets earn",
+      ],
+    },
+    {
+      title: "Set Fixed Rate Guardrails",
+      features: [
+        "Pick a fixed rate to match your strategy",
+        "Automated adjustments protect health",
+        "Transparent fees with live signals",
+      ],
+    },
+    {
+      title: "Mint & Stream kUSD",
+      features: [
+        "Generate kUSD on Base with real-time streaming",
+        "Route payments instantly with Superfluid",
+        "Programmable transfers for teams & DAOs",
+      ],
+    },
+    {
+      title: "Amplify with Liquid Boost",
+      features: [
+        "Reinvest yield into new strategies",
+        "Automate paydown or compounding",
+        "Monitor with on-chain alerts",
+      ],
+    },
+  ],
 };
 
 export const testimonialsData: TestimonialsData = {
-  tag: "Testimonials",
-  title: "What our users say",
+  tag: "FAQs",
+  title: "Questions, answered",
   description:
-    "From intuitive design to powerful features, our app has become an essential tool for users around the world.",
+    "Everything you need to know about kUSD, Krystal, and how real-time finance fits into your stack.",
 };
+
+export const faqItems = [
+  {
+    question: "How does kUSD stay overcollateralized?",
+    answer:
+      "kUSD is minted against LSTs, LRTs, and blue-chip assets. Health factors adjust dynamically with your chosen fixed rate so your vault remains secure without constant micromanagement.",
+  },
+  {
+    question: "Can I stream payments directly from my vault?",
+    answer:
+      "Yes. Krystal integrates Superfluid so minted kUSD can be streamed in real-time to contributors, service providers, or other wallets without closing your position.",
+  },
+  {
+    question: "What chains and wallets are supported?",
+    answer:
+      "Krystal launches on Base with support for major EVM wallets. Additional L2s will follow, and cross-chain bridging is planned via canonical routes.",
+  },
+  {
+    question: "How do fixed rates protect me?",
+    answer:
+      "Your chosen fixed rate sets predictable costs while automated monitors adjust levers to maintain collateral health, so you avoid sudden spikes in repayment pressure.",
+  },
+];
 
 export const callToActionData: CallToActionData = {
   title: "Sign up for free today",
