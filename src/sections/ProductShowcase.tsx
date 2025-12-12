@@ -1,6 +1,5 @@
 "use client";
-import Image from "next/image";
-import { KusdCoin2, InterestRate, CollateralToken, Superfluid, Basemark } from "@/src/assets";
+import { KusdCoin2 } from "@/src/assets";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { productShowcaseData } from "@/src/lib/constants";
@@ -45,16 +44,23 @@ export const ProductShowcase = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative py-24 bg-gradient-to-b from-gray-200 to-blue-400 overflow-x-clip"
+      className="relative min-h-screen snap-start snap-always flex items-center py-24 bg-gradient-to-b from-gray-200 to-blue-400 overflow-x-clip"
     >
       <div className="container">
-        <SectionHeading
-          tag={productShowcaseData.tag}
-          title={productShowcaseData.title}
-          titleClassName="mt-5"
-          description={productShowcaseData.description}
-          descriptionClassName="mt-5"
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 80 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          <SectionHeading
+            tag={productShowcaseData.tag}
+            title={productShowcaseData.title}
+            titleClassName="mt-5"
+            description={productShowcaseData.description}
+            descriptionClassName="mt-5"
+          />
+        </motion.div>
 
         {/* Liquid Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
@@ -69,16 +75,16 @@ export const ProductShowcase = () => {
                 delay: index * 0.1,
                 ease: "easeOut",
               }}
-              className="flex items-center justify-center"
+              className="flex items-stretch justify-center"
             >
-              <div className="max-w-sm w-full bg-black/20 backdrop-blur-sm border border-white/50 rounded-lg shadow-[inset_0_1px_0px_rgba(255,255,255,0.75),0_0_9px_rgba(0,0,0,0.2),0_3px_8px_rgba(0,0,0,0.15)] p-6 text-white relative before:absolute before:inset-0 before:rounded-lg before:bg-gradient-to-br before:from-white/60 before:via-transparent before:to-transparent before:opacity-70 before:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:bg-gradient-to-tl after:from-white/30 after:via-transparent after:to-transparent after:opacity-50 after:pointer-events-none hover:scale-105 transition-transform duration-300 hover:shadow-xl hover:shadow-blue-800/100">
-                <div className="relative z-10">
-                  <div className="flex flex-col items-center text-center">
+              <div className="w-full h-full bg-black/20 backdrop-blur-sm border border-white/50 rounded-lg shadow-[inset_0_1px_0px_rgba(255,255,255,0.75),0_0_9px_rgba(0,0,0,0.2),0_3px_8px_rgba(0,0,0,0.15)] p-6 text-white relative before:absolute before:inset-0 before:rounded-lg before:bg-gradient-to-br before:from-white/60 before:via-transparent before:to-transparent before:opacity-70 before:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:bg-gradient-to-tl after:from-white/30 after:via-transparent after:to-transparent after:opacity-50 after:pointer-events-none hover:scale-105 transition-transform duration-300 hover:shadow-xl hover:shadow-blue-800/100">
+                <div className="relative z-10 h-full">
+                  <div className="flex h-full flex-col items-center text-center gap-4">
                     <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4">
                       {card.icon}
                     </div>
                     <h3 className="text-lg font-semibold mb-2">{card.title}</h3>
-                    <p className="text-sm opacity-90 mb-4 leading-relaxed">
+                    <p className="text-sm opacity-90 mb-4 leading-relaxed flex-1">
                       {card.description}
                     </p>
                     <button className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-sm font-medium transition-all duration-300 border border-white/30">
@@ -97,6 +103,7 @@ export const ProductShowcase = () => {
           height={248}
           className="hidden md:block absolute -left-32 bottom-60"
           animate={{ translateY: [-10, 30] }}
+          style={{ translateY }}
               transition={{
                 repeat: Infinity,
                 repeatType: "mirror",

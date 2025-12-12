@@ -9,6 +9,7 @@ import {
   QuantumLogo,
 } from "@/src/assets";
 import { motion } from "framer-motion";
+import Tag from "@/src/components/Tag";
 
 const logos = [
   { src: AcmeLogo, alt: "Acme Logo" },
@@ -21,8 +22,14 @@ const logos = [
 
 export const LogoTicker = () => {
   return (
-    <section className="py-8 md:py-12 bg-white">
-      <div className="container">
+    <section className="py-12 md:py-16 bg-gradient-to-b from-slate-50 to-white snap-start">
+      <div className="container space-y-6">
+        <div className="flex flex-col items-center gap-3">
+          <Tag content="Build with the best" className="bg-orange-100 text-orange-800" />
+          <p className="text-center text-lg text-slate-600 max-w-2xl">
+            Trusted by innovators powering real-time finance, streaming payroll, and next-generation DeFi infrastructure.
+          </p>
+        </div>
         <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black,transparent)]">
           <motion.div
             className="flex gap-14 flex-none pr-14"

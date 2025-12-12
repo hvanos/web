@@ -16,7 +16,7 @@ export const CallToAction = () => {
   return (
     <section
       ref={sectionRef}
-      className="bg-gradient-to-b from-white to-lightBlue py-24 overflow-x-clip"
+      className="bg-gradient-to-b from-white to-lightBlue py-24 overflow-x-clip min-h-screen snap-start snap-always flex items-center"
     >
       <div className="container">
         <SectionHeading
