@@ -14,8 +14,8 @@ import Link from "next/link";
 
 export const Footer = () => {
   return (
-    <footer className="bg-black text-gray text-sm py-10 text-center">
-      <div className="container">
+    <footer className="bg-black text-gray text-sm py-14 text-center relative overflow-hidden snap-start">
+      <div className="container relative z-10">
         <div className="inline-flex relative">
           <motion.div
             className="absolute inset-0 blur-md rounded-full"
@@ -57,6 +57,9 @@ export const Footer = () => {
           <SocialYoutube className="hover:text-white cursor-pointer" />
         </div>
         <p className="mt-6">&copy;{footerData.copyRight}</p>
+        <div className="mt-12 text-center text-6xl md:text-8xl font-calSans font-bold text-white/5 select-none">
+          Krystal
+        </div>
       </div>
     </footer>
   );

@@ -8,13 +8,17 @@ export interface BannerData {
   };
 }
 
+export interface NestedLink {
+  name: string;
+  href: string;
+}
+
 export interface HeaderData {
-  headerLinks: { name: string; href: string }[];
+  headerLinks: { name: string; href: string; children?: NestedLink[] }[];
   cta: string;
 }
 
 export interface HeroData {
-  tag: string;
   title: string;
   description: string;
   primaryButton: string;
@@ -30,16 +34,15 @@ export interface ProductShowcaseData {
 export interface PricingData {
   title: string;
   description: string;
-  currency: string;
-  billingPeriod: string;
+  steps: PricingTier[];
 }
 
 export interface PricingTier {
   title: string;
-  monthlyPrice: number;
-  buttonText: string;
-  popular: boolean;
-  inverse: boolean;
+  monthlyPrice?: number;
+  buttonText?: string;
+  popular?: boolean;
+  inverse?: boolean;
   features: string[];
 }
 
@@ -54,6 +57,11 @@ export interface TestimonialsData {
   tag: string;
   title: string;
   description: string;
+}
+
+export interface FAQItem {
+  question: string;
+  answer: string;
 }
 
 export interface CallToActionData {
